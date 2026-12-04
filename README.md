@@ -8,8 +8,11 @@ inglês na raiz, português de Portugal em `/pt/`. Responsável: JUNGLE DEGREE, 
 | URL | Ficheiro |
 |---|---|
 | `/` e `/pt/` | `index.html`, `pt/index.html` (início) |
-| `/wild-pack/` e `/pt/wild-pack/` | página do jogo |
-| `/wild-pack/privacy/` (EN) e `/wild-pack/privacy/pt/` (PT) | política de privacidade (HTML nativo) |
+| `/gigabolt/` e `/pt/gigabolt/` | página do Gigabolt: Robot Army Run (Google Play, `com.jungledegree.gigabolt`) |
+| `/gigabolt/privacy/` | política de privacidade do Gigabolt, EN e PT na mesma página (`#en`, `#pt`) |
+| `/youtubegen/privacy/` | política de privacidade do youtubeGen (ecrã de consentimento OAuth da Google) |
+| `assets/gigabolt/` | ícone, gráfico de destaque e capturas do Gigabolt (webp; `feature-1024.jpg` para `og:image`), tirados de `RunnerVsTower/docs/store/graficos/` |
+| `/wild-pack/privacy/` (EN, PT em `pt/`) e `/stampeep/privacy/` | políticas antigas (Wild Pack foi um teste; Stampeep é o nome antigo do Gigabolt). Ficam no ar porque um app antigo no Play Console pode apontar para elas, mas fora do menu e do sitemap (as do Wild Pack com `noindex`). Não apagar sem confirmar no Play Console. |
 | `404.html`, `robots.txt`, `favicon.ico`, `assets/` | resto |
 
 `_src/` guarda os rascunhos antigos da política e `logo-source.png` o logótipo original
@@ -25,13 +28,16 @@ Ao mudar a política, altere a data e acrescente uma linha ao histórico de vers
 
 ### Novo jogo
 
-Convenção: `/<jogo>/` (página), `/<jogo>/privacy/` (EN), `/<jogo>/privacy/pt/` (PT) e
-`/pt/<jogo>/`. Copie a pasta `wild-pack/` (e `pt/wild-pack/`), adapte, e acrescente um cartão
-em "Jogos" nos dois `index.html` iniciais.
+Convenção: `/<jogo>/` (página EN), `/pt/<jogo>/` (página PT) e `/<jogo>/privacy/` (política;
+EN e PT na mesma página ou PT em `/<jogo>/privacy/pt/`). Copie `gigabolt/index.html` e
+`pt/gigabolt/index.html`, adapte, ponha as imagens em `assets/<jogo>/` (webp, capturas a 540 px
+de largura), acrescente um cartão em "Jogos" nos dois `index.html` iniciais e as páginas ao
+`sitemap.xml`. Não invente avaliações, números de downloads nem prémios. O botão do Google Play é
+texto + CSS (`.btn.store`), sem o selo oficial.
 
-## Publicar no GitHub Pages (ainda não executado)
+## Publicar no GitHub Pages
 
-Repositório previsto: `pesconi-jd/jungledegree-site` (**público**: o plano gratuito só serve Pages de repositórios públicos). O `origin` já está configurado localmente; falta o push.
+Repositório: `pesconi-jd/jungledegree-site` (**público**: o plano gratuito só serve Pages de repositórios públicos). Um push no `main` publica em <https://jungledegree.com> em poucos minutos. Passos da configuração inicial (já feitos):
 
 1. Criar o repositório vazio no GitHub (sem README nem licença) e só então: `git push -u origin main`.
 2. Settings > Pages > Source: **Deploy from a branch**, branch `main`, pasta `/ (root)`.
